@@ -394,7 +394,7 @@ function showBud(el,ref,t){let key,tip;
  return true}
 bud.addEventListener('click',e=>{if(e.target.closest('button'))coolTill=Date.now()+COOL;if(e.target.closest('.bn')||e.target.closest('.bok'))return hideBud();if(e.target.closest('.by')){const bb=bud.querySelector('.bub');bb.innerHTML='';const p1=document.createElement('p');p1.textContent='تلميح:';const p2=document.createElement('p');p2.className='tip';p2.textContent=fa(bud.dataset.tip||'');const p3=document.createElement('p');p3.className='tip';p3.textContent='ابدأ بهالخطوة، ولو علقت شوف الإجابة.';const d=document.createElement('div');d.className='bb';d.innerHTML='<button type="button" class="bok">تمام</button>';bb.append(p1,p2,p3,d);bb.style.animation='none';bb.style.opacity=1;bb.style.transform='none'}});
 setInterval(()=>{if(!bud.hidden&&!bud.isConnected)hideBud();if(document.getElementById('intro')||document.hidden||lb.classList.contains('on')||!bud.hidden)return;
-  if(Date.now()<coolTill||Date.now()-lastAct<IDLE)return;const t=budTarget();
+  const t=budTarget();if(Date.now()<coolTill||Date.now()-lastAct<IDLE)return;
  if(t){if(!showBud(...t))showBud(null)}else showBud(null);lastAct=Date.now()},1000);
 document.getElementById('budtest').addEventListener('click',()=>{IDLE=5000;COOL=10000;coolTill=0;lastAct=Date.now();document.getElementById('budtest').textContent='تمام، اترك الشاشة ٥ ثواني وهي بتطلع'});
 // mock exam
