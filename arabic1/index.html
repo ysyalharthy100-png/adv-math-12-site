@@ -271,6 +271,7 @@ function xmatch(ans,kw){const a=NZ(ans);if(!a)return false;return kw.split('|').
 function xgradeField(f,v){if(f.t==='c')return v!==undefined&&v!==''&&+v===f.a?f.m:0;let s=0;for(const [pm,kw] of f.p)if(xmatch(v,kw))s+=pm;return Math.min(f.m,s)}
 const fm=n=>AR(Math.round(n*2)/2).replace('.','٫');
 let xtick=null;
+const xtop=()=>window.scrollTo({top:Math.max(0,main.getBoundingClientRect().top+window.scrollY-70),behavior:'auto'});
 function xstop(){if(xtick){clearInterval(xtick);xtick=null}}
 function xlist(){
   xstop();
@@ -313,7 +314,7 @@ function xprog(c){const el=document.getElementById('xpr');if(el)el.textContent='
 function xfinish(c,auto){
   const st=XST[c];const F=QZ[c];let tot=0;const g=F.map((f,i)=>{const s=xgradeField(f,st.a[i]);tot+=s;return s});
   tot=Math.round(tot*2)/2;st.done=true;st.g=g;st.s=tot;st.end=Date.now();st.auto=!!auto;
-  (XSC[c]=XSC[c]||[]).push({s:tot,d:new Date().toISOString()});xsave();xresult(c);window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'auto'});
+  (XSC[c]=XSC[c]||[]).push({s:tot,d:new Date().toISOString()});xsave();xresult(c);xtop();
 }
 function xresult(c){
   xstop();const e=EX[c],st=XST[c],F=QZ[c];const hs=XSC[c]||[];
@@ -338,7 +339,7 @@ function xresult(c){
 main.addEventListener('click',e=>{
   const t=e.target.closest('[data-exam]');if(t){go({s:'X',e:t.dataset.exam});return}
   const x=e.target.closest('[data-xend]');if(x){const c=x.dataset.xend;const left=QZ[c].length-xcount(c);if(!confirm(left?'باقي '+AR(left)+' خانة ما جاوبتها. تبي تصحح الحين؟':'تبي تصحح الاختبار الحين؟'))return;xstop();xfinish(c,false);return}
-  const r=e.target.closest('[data-xredo]');if(r){const c=r.dataset.xredo;if(!confirm('راح تنمسح إجاباتك ويبدأ العداد من جديد. متأكد؟'))return;XST[c]={start:Date.now(),a:{},done:false};xsave();xexam(c);window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'auto'});return}
+  const r=e.target.closest('[data-xredo]');if(r){const c=r.dataset.xredo;if(!confirm('راح تنمسح إجاباتك ويبدأ العداد من جديد. متأكد؟'))return;XST[c]={start:Date.now(),a:{},done:false};xsave();xexam(c);xtop();return}
 });
 const xin=e=>{const el=e.target.closest('[data-xi]');if(!el||state.s!=='X'||!state.e)return;const c=state.e;const st=XST[c];if(!st||st.done)return;st.a[el.dataset.xi]=el.value;xsave();xprog(c)};
 main.addEventListener('input',xin);main.addEventListener('change',xin);
@@ -377,7 +378,7 @@ const tt=document.getElementById('totop');addEventListener('scroll',()=>tt.class
 // intro
 (function(){const it=document.getElementById('intro');const g=document.getElementById('igrid');g.innerHTML=Array.from({length:NE},(_,k)=>'<i style="--k:'+k+'"></i>').join('');
  let done=false;const end=()=>{if(done)return;done=true;it.classList.add('out');setTimeout(()=>it.remove(),900)};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ar1-intro')){it.remove();return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ar1-intro')||location.hash.startsWith('#X-')){it.remove();return}
  try{sessionStorage.setItem('ar1-intro','1')}catch(e){}
  setTimeout(end,4300);it.addEventListener('click',end);addEventListener('keydown',end,{once:true});})();
 
