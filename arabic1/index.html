@@ -209,7 +209,7 @@ function home(){
   main.innerHTML=h;
 }
 function card(i,rank){
-  const qs=D.q.filter(q=>q.i===i.id);
+  const qs=D.q.filter(q=>q.i===i.id).sort((a,b)=>a.e<b.e?1:a.e>b.e?-1:a.n-b.n);
   const dots=D.ex.map(e=>'<i class="'+(i.ex.includes(e.c)?'y':'')+'" title="'+e.y+' '+e.r+'">'+e.s+'</i>').join('');
   let li='';
   for(const q of qs){const e=EX[q.e];
