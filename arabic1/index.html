@@ -74,6 +74,11 @@ details.ql>summary{cursor:pointer;font-weight:700;color:var(--hero2);min-height:
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .acts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 12px;min-height:42px;cursor:pointer;font-size:14.5px}
 .acts button.ans{background:var(--hero);color:#fff;border-color:var(--hero)}
+.aw{margin-top:10px;border:2px solid #1f9d55;border-radius:12px;padding:8px;background:light-dark(#f1fbf5,#10261a)}
+.aw .ai{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.aw .ai img{display:block;width:100%;height:auto}
+.aw .am{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--ok)}
+.aw .full{border:1px solid #1f9d55;background:#fff;color:#1f7a45;border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;font-size:13px}
 .subh{font-size:20px;margin:26px 0 0;padding-bottom:4px;border-bottom:3px solid var(--hero2)}
 .note{background:var(--card);border-radius:14px;padding:14px 16px;margin:14px 0}
 .note h3{margin:0 0 6px;font-size:18px}
@@ -210,7 +215,7 @@ function card(i,rank){
   for(const q of qs){const e=EX[q.e];
     li+='<li><div class="qh"><b>'+e.y+' · '+e.r+'</b><span>سؤال '+AR(q.n)+'</span>'+(q.t?'<span class="tg '+(q.k==='د'?'d':q.k==='خ'?'x':'')+'">'+esc(q.t)+(q.k==='د'?' · داخلي':q.k==='خ'?' · خارجي':'')+'</span>':'')+'</div>'+
     '<button type="button" class="qi" data-img="q/'+q.e+'-'+String(q.n).padStart(2,'0')+'.jpg" data-cap="'+e.y+' '+e.r+' · سؤال '+AR(q.n)+'"><img loading="lazy" decoding="async" alt="سؤال '+AR(q.n)+' من اختبار '+e.y+' '+e.r+'" src="q/'+q.e+'-'+String(q.n).padStart(2,'0')+'.jpg"></button>'+
-    '<div class="acts">'+(q.p?'<button type="button" data-psg="t/'+q.p+'" data-cap="النص · '+e.y+' '+e.r+'">اعرض النص</button>':'')+'<button type="button" class="ans" data-ex="'+q.e+'" data-n="'+q.n+'">نموذج الإجابة</button></div></li>';}
+    '<div class="acts">'+(q.p?'<button type="button" data-psg="t/'+q.p+'" data-cap="النص · '+e.y+' '+e.r+'">اعرض النص</button>':'')+'<button type="button" class="ans" data-a="'+q.e+'-'+String(q.n).padStart(2,'0')+'" aria-expanded="false">اكشف الإجابة</button></div><div class="aw" hidden></div></li>';}
   return '<article class="card'+(rev[i.id]?' done':'')+'" id="c-'+i.id+'"><div class="top"><span class="rk">'+AR(rank)+'</span><h3>'+esc(i.t)+'</h3></div>'+
    '<div class="freq"><span class="big">جت في '+AR(i.ne)+OF+' اختبارات</span><span class="pill">'+AR(i.nq)+' سؤال</span></div><div class="dots">'+dots+'</div>'+
    '<div class="tip"><b>طريقة الإجابة:</b> '+esc(i.tip)+'</div>'+
@@ -236,6 +241,10 @@ main.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go?{s:g.dataset.go}:{});return}
   const im=e.target.closest('.qi');if(im){openMod(im.dataset.cap,['<img alt="" src="'+im.dataset.img+'">']);return}
   const p=e.target.closest('[data-psg]');if(p){openMod(p.dataset.cap,['<img alt="" src="'+p.dataset.psg+'">']);return}
+  const b=e.target.closest('[data-a]');if(b){const w=b.closest('li').querySelector('.aw');const on=w.hidden;
+    if(on&&!w.innerHTML){const e2=EX[b.dataset.a.split('-')[0]];w.innerHTML='<button type="button" class="ai" data-img="a/'+b.dataset.a+'.jpg" data-cap="الإجابة · '+e2.y+' '+e2.r+' · سؤال '+AR(+b.dataset.a.split('-')[1])+'"><img decoding="async" alt="إجابة السؤال من نموذج الإجابة الرسمي" src="a/'+b.dataset.a+'.jpg"></button><div class="am"><span>من نموذج الإجابة الرسمي</span><button type="button" class="full" data-ex="'+b.dataset.a.split('-')[0]+'" data-n="'+(+b.dataset.a.split('-')[1])+'">النموذج كامل</button></div>'}
+    w.hidden=!on;b.textContent=on?'أخفِ الإجابة':'اكشف الإجابة';b.setAttribute('aria-expanded',on);return}
+  const ai=e.target.closest('.ai');if(ai){openMod(ai.dataset.cap,['<img alt="" src="'+ai.dataset.img+'">']);return}
   const a=e.target.closest('[data-ex]');if(a){const ex=EX[a.dataset.ex];openMod('نموذج الإجابة · '+ex.y+' '+ex.r,['<p class="hint">دوّر في الجدول على السؤال رقم '+a.dataset.n+' (عمود «السؤال»)</p>',...ex.m.map(m=>'<img loading="lazy" alt="صفحة من نموذج الإجابة" src="m/'+m+'">')]);return}
 });
 main.addEventListener('change',e=>{const c=e.target.closest('[data-rev]');if(!c)return;const id=c.dataset.rev;if(c.checked)rev[id]=1;else delete rev[id];saveRev();c.closest('.card').classList.toggle('done',c.checked);
