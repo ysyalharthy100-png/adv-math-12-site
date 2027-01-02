@@ -205,9 +205,27 @@ nav{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur
 #toast .t2{font-size:14.5px;color:#e6ecff;line-height:1.55}
 #toast button{position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+#livebg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+#livebg .o{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+#livebg .o1{width:62vmax;height:62vmax;background:light-dark(#c9d6ff,#1f3a9a);top:-22vmax;right:-18vmax;animation:lb1 26s ease-in-out infinite alternate}
+#livebg .o2{width:52vmax;height:52vmax;background:light-dark(#ffd9c7,#7a3520);bottom:-20vmax;left:-16vmax;animation:lb2 30s ease-in-out infinite alternate}
+#livebg .o3{width:40vmax;height:40vmax;background:light-dark(#e3d4ff,#43237a);top:35%;left:30%;animation:lb3 22s ease-in-out infinite alternate}
+#livebg .w{position:absolute;left:-10%;width:120%;height:38vh;bottom:-6vh;opacity:.5;animation:lbw 18s linear infinite}
+#livebg .w path{fill:light-dark(rgba(58,91,214,.10),rgba(120,150,255,.10))}
+#livebg .w2{bottom:-12vh;animation-duration:26s;animation-direction:reverse;opacity:.45}
+#livebg .lf{position:absolute;bottom:-10vh;font-weight:800;color:light-dark(rgba(29,58,138,.09),rgba(200,215,255,.09));animation:lbl linear infinite}
+@keyframes lb1{to{transform:translate(-14vmax,18vmax) scale(1.15)}}
+@keyframes lb2{to{transform:translate(18vmax,-14vmax) scale(1.1)}}
+@keyframes lb3{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-12vmax,-8vmax) scale(1.2)}100%{transform:translate(10vmax,6vmax) scale(.9)}}
+@keyframes lbw{to{transform:translateX(-16.6%)}}
+@keyframes lbl{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-120vh) rotate(25deg);opacity:0}}
+body{background:transparent!important}
+@media (prefers-reduced-motion:reduce){#livebg *{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="livebg" aria-hidden="true"><div class="o o1"></div><div class="o o2"></div><div class="o o3"></div><svg class="w" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120 C240 60 480 180 720 120 S1200 60 1440 120 L1440 200 L0 200Z"/></svg><svg class="w w2" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120 C240 60 480 180 720 120 S1200 60 1440 120 L1440 200 L0 200Z"/></svg><div id="lbl"></div></div>
+
 <div id="intro" role="presentation">
   <div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
   <div id="iletters"></div><div class="sweep"></div><div class="grain"></div>
@@ -560,6 +578,9 @@ playIntro(false);
 document.getElementById('replay').addEventListener('click',()=>{if(!document.getElementById('intro'))document.body.insertAdjacentHTML('afterbegin',INTRO_HTML);playIntro(true)});
 
 history.replaceState(fromHash(),'',location.hash||'#');render(fromHash());
+(function(){const B=document.getElementById('lbl');if(!B)return;const ch='عربيضادقلمنصأدبشعرنقد';let h='';const n=window.innerWidth<600?9:16;for(let k=0;k<n;k++){h+='<span class="lf" style="left:'+(k*(100/n)+Math.random()*4)+'%;font-size:'+(22+Math.random()*34)+'px;animation-duration:'+(16+Math.random()*16)+'s;animation-delay:-'+(Math.random()*30)+'s">'+ch[k%ch.length]+'</span>'}B.innerHTML=h;
+document.addEventListener('visibilitychange',()=>{document.getElementById('livebg').style.display=document.hidden?'none':''})})();
+
 // periodic tips toast: first after ~2.5 min of use, then every ~5 min; never during a timed exam
 const LIFE=[['','استراحة قصيرة تثبّت أكثر','راجع ٢٥ دقيقة وخذ ٥ دقايق راحة. عقلك يرتّب اللي قريته وأنت مرتاح.'],['','اقرأ بصوت','اللي يراجع بصوت عالي يتذكر أكثر من اللي يقرأ بعينه بس.'],['','اشرب ماي','العطش الخفيف يقلل التركيز، خلّ مويتك جنبك.'],['','ركّز على الأكثر تكرارًا','ما تحتاج تحفظ كل شي. الأفكار اللي جت في ٦ اختبارات أو أكثر هي اللي تضمن لك أغلب الدرجات.'],['','الجوال بعيد','حطه بعيد وقت المراجعة، وارجع له في الاستراحة. عشر دقايق تركيز أحسن من ساعة تشتت.'],['','جرّب اختبار كامل','اختبار واحد بالعداد يوريك وين أنت أكثر من ساعة قراءة.']];
 const POOL=[].concat(...Object.values(TIPS),GEN,LIFE);
