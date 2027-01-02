@@ -612,7 +612,7 @@ function playIntro(force){const it=document.getElementById('intro');if(!it)retur
  if(!force&&(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ar1-intro')||location.hash.startsWith('#X-'))){it.remove();return}
  try{sessionStorage.setItem('ar1-intro','1')}catch(e){}
  const L=document.getElementById('iletters');const ch='عربيضادقلمنصأدب';let lh='';for(let k=0;k<12;k++)lh+='<span class="lt" style="left:'+(k*8+Math.random()*5)+'%;animation-duration:'+(7+Math.random()*6)+'s;animation-delay:-'+(Math.random()*6)+'s">'+ch[k%ch.length]+'</span>';L.innerHTML=lh;
- const sc=['s1','s2','s3','s35','s4'].map(id=>document.getElementById(id));const T=[0,1700,3500,5300,8600],DUR=11200;it.style.setProperty('--dur',DUR+'ms');
+ const sc=['s1','s2','s3','s35','s4'].map(id=>document.getElementById(id));const T=[0,2200,4400,6600,14100],DUR=17600;it.style.setProperty('--dur',DUR+'ms');
  const tm=[];let done=false;
  const show=k=>{sc.forEach((e,j)=>{if(j<k&&e.classList.contains('on')){e.classList.remove('on');e.classList.add('gone')}});sc[k].classList.remove('gone');sc[k].classList.add('on');
    if(k===1)sc[1].querySelectorAll('[data-to]').forEach(b=>{const to=+b.dataset.to;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);b.textContent=AR(Math.round(to*(1-Math.pow(1-p,3))));if(p<1&&!done)requestAnimationFrame(f)};requestAnimationFrame(f)})};
