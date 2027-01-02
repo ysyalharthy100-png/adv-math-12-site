@@ -233,10 +233,15 @@ body{background:transparent!important}
 #intro .credit{position:absolute;bottom:18px;left:0;right:0;font-size:11px;color:rgba(255,255,255,.55);padding:0 14px}
 @media (max-height:640px){#intro .mut{width:min(42vw,220px)}}
 #sndbtn{position:fixed;z-index:40;bottom:14px;left:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.mutline{background:linear-gradient(135deg,#1d3a8a,#3a2b94);color:#fff;border-radius:16px;padding:12px 14px;margin:8px 0 12px;display:flex;gap:12px;align-items:center}
-.mutline img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:55% 20%;filter:grayscale(1) contrast(1.4);background:#e0603a;mix-blend-mode:normal;flex:none;box-shadow:0 0 0 2px #ffd3bd}
-.mutline b{display:block;font-size:17px}
-.mutline span{font-size:14.5px;color:#dfe6ff}
+#mutpop{position:fixed;z-index:70;right:12px;bottom:70px;display:flex;align-items:flex-end;gap:8px;transform:translateX(140%) rotate(8deg);transition:transform .7s cubic-bezier(.2,.9,.25,1.2);pointer-events:none;max-width:min(92vw,380px)}
+#mutpop.on{transform:none;pointer-events:auto}
+#mutpop .av{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#ffb27a,#e0603a 40%,#3a2b94 85%);box-shadow:0 0 0 3px #ffd3bd,0 10px 30px rgba(0,0,0,.35)}
+#mutpop .av img{width:100%;height:100%;object-fit:cover;object-position:52% 18%;transform:scale(1.9);transform-origin:52% 22%;filter:grayscale(1) contrast(1.5);mix-blend-mode:multiply}
+#mutpop .bb{order:-1;position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:10px 14px 10px 34px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#mutpop .bb b{display:block;font-size:16px}
+#mutpop .bb span{font-size:14px;color:var(--mute)}
+#mutpop .x{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){#mutpop{transition:none}}
 </style>
 </head>
 <body>
@@ -275,6 +280,7 @@ body{background:transparent!important}
   <p>صورة تمثال المتنبي في المقدمة: تصوير Ammar0780، من ويكيميديا كومنز، برخصة CC BY-SA 4.0، وعدّلنا ألوانها وقصّها.</p><p>تقسيم الأسئلة على الأفكار اجتهاد للمراجعة، والسؤال اللي فيه أكثر من فرع يوضع تحت فكرته الرئيسية. «طريقة الإجابة» تلميح، والمرجع هو نموذج الإجابة الرسمي.</p>
 </footer>
 <button type="button" id="sndbtn" aria-pressed="true">🔊</button>
+<div id="mutpop" role="status" aria-live="polite"><div class="bb"><button type="button" class="x" aria-label="إغلاق">×</button><b>لو شافك المتنبي كان اعتزل الشعر 😄</b><span></span></div><div class="av"><img alt="المتنبي" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A8%D9%8A_%D9%81%D9%8A_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF.jpg/250px-%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A8%D9%8A_%D9%81%D9%8A_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF.jpg" loading="lazy"></div></div>
 <div id="toast" role="status" aria-live="polite"><button type="button" aria-label="إغلاق">×</button><b>نصيحة</b><div class="t1"></div><div class="t2"></div></div>
 <button type="button" id="totop" aria-label="ارجع للأعلى">↑</button>
 <div id="mod" role="dialog" aria-modal="true" aria-label="عرض">
@@ -440,7 +446,7 @@ function xfinish(c,auto){
   const st=XST[c];const F=QZ[c];let tot=0;const g=F.map((f,i)=>{const s=xgradeField(f,st.a[i]);tot+=s;return s});
   tot=Math.round(tot*2)/2;st.done=true;st.g=g;st.s=tot;st.end=Date.now();st.auto=!!auto;
   (XSC[c]=XSC[c]||[]).push({s:tot,d:new Date().toISOString()});xsave();xresult(c);xtop();
-  SND.good();if(g.some((v,i)=>v<F[i].m-1e-9))SND.bad(0.35);
+  SND.good();if(g.some((v,i)=>v<F[i].m-1e-9))SND.bad(0.35);mutCheck(c);
 }
 function xresult(c){
   xstop();const e=EX[c],st=XST[c],F=QZ[c];const hs=XSC[c]||[];
@@ -452,7 +458,6 @@ function xresult(c){
   h+='<p class="sub">'+(ql.length?'غلطت أو نقصت درجات في '+AR(ql.length)+' سؤال من '+AR(nq)+'. تحت كل سؤال منهن جوابك، وصورة الإجابة من نموذج الإجابة الرسمي، وبعدها نصايح على حسب أغلاطك.':'كل الأسئلة صح.')+' الاختيار مصحح بالضبط، والمكتوب تصحيحه تقريبي.</p>';
   if(ql.length)h+='<div class="acts" style="margin:0 0 6px"><button type="button" class="ans" data-jump="xmist">شوف أغلاطك</button><button type="button" data-jump="xtips">النصايح</button></div>';
   h+='<h3 class="subh" id="xmist">وين أغلاطك ('+AR(ql.length)+' سؤال)</h3>';
-  if(ql.length){const ML=['بس لا تشيل هم، راجعها وترجع أقوى.','عادي، الغلط هنا أحسن من بكرة في الاختبار.','راجع الجواب الصح تحت، وبتصير شاعر زيه.','كل غلطة تشوفها الحين، درجة تضمنها بكرة.'];h+='<div class="mutline"><img alt="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A8%D9%8A_%D9%81%D9%8A_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF.jpg/250px-%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A8%D9%8A_%D9%81%D9%8A_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF.jpg"><div><b>لو شافك المتنبي كان اعتزل الشعر 😄</b><span>'+ML[Math.floor(Math.random()*ML.length)]+'</span></div></div>'}
   if(!ql.length)h+='<p>ما في ولا غلطة. ما شاء الله!</p>';
   for(const qn of ql){const idx=lost[qn];const got=idx.reduce((s,i)=>s+st.g[i],0),mx=idx.reduce((s,i)=>s+F[i].m,0);const nn=String(qn).padStart(2,'0');
     h+='<div class="xw'+(got>0?' part':'')+'"><h4><span>سؤال '+AR(qn)+'</span><span>'+fm(got)+' من '+fm(mx)+'</span></h4>';
@@ -592,6 +597,15 @@ const SND=(()=>{let ctx=null,master=null,nb=null;let on=true;try{on=localStorage
  addEventListener('pointerdown',()=>{if(on)ac()},{once:true});
  paint();return{good,bad,get on(){return on}};
 })();
+
+// Mutanabbi pop-up: only on poem/verse questions, from the first wrong answer (MUT_RUN)
+const MUT_RUN=1;
+const POEMQ=new Set(D.q.filter(q=>{const i=D.ideas.find(x=>x.id===q.i);return i&&(i.s==='N'||i.s==='H')&&q.t&&!/سورة|^آيات من|^حديث/.test(q.t)}).map(q=>q.e+'-'+q.n));
+const MUTL=['بس لا تشيل هم، راجعها وترجع أقوى.','عادي، الغلط هنا أحسن من بكرة في الاختبار.','شوف الجواب الصح تحت، وبتصير شاعر زيه.','كل غلطة تشوفها الحين، درجة تضمنها بكرة.'];
+const mutpop=document.getElementById('mutpop');let mutT=null;
+function mutShow(){mutpop.querySelector('span').textContent=MUTL[Math.floor(Math.random()*MUTL.length)];mutpop.classList.add('on');clearTimeout(mutT);mutT=setTimeout(()=>mutpop.classList.remove('on'),8000)}
+mutpop.querySelector('.x').addEventListener('click',()=>{mutpop.classList.remove('on');clearTimeout(mutT)});
+function mutCheck(c){const st=XST[c],F=QZ[c];let run=0,best=0;F.forEach((f,i)=>{if(!POEMQ.has(c+'-'+f.q))return;if(st.g[i]<f.m-1e-9){run++;best=Math.max(best,run)}else run=0});if(best>=MUT_RUN)setTimeout(mutShow,1400)}
 // intro
 function playIntro(force){const it=document.getElementById('intro');if(!it)return;
  if(!force&&(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ar1-intro')||location.hash.startsWith('#X-'))){it.remove();return}
