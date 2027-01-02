@@ -105,24 +105,62 @@ footer{color:var(--mute);font-size:14px;padding:10px 16px 50px;border-top:1px so
 #mod .body{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
 #mod .body img{display:block;background:#fff;margin:0 auto 12px;border-radius:8px;width:100%;max-width:var(--mw,980px)}
 #mod .hint{color:#ffd9c7;font-size:15px;text-align:center;margin:0 0 10px}
-/* intro */
-#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 0%,#2a4fb3 0%,#1d3a8a 45%,#101f4f 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:transform .8s cubic-bezier(.7,0,.3,1);overflow:hidden}
-#intro.out{transform:translateY(-100%)}
-#intro .ln{font-size:clamp(30px,9vw,54px);font-weight:800;line-height:1.2;opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
-#intro .ln2{animation-delay:.5s;color:#ffb38f}
-#intro .kk{opacity:0;animation:fd .6s .1s forwards;color:#c7d4ff;font-weight:700;margin-bottom:10px}
-#intro .nums{display:flex;gap:14px;margin-top:26px;opacity:0;animation:fd .6s 1.3s forwards}
-#intro .nums div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;min-width:84px}
-#intro .nums b{display:block;font-size:30px;line-height:1}
-#intro .nums span{font-size:13px;color:#dbe4ff}
-#intro .grid{display:grid;grid-template-columns:repeat(8,14px);gap:6px;margin-top:22px;opacity:0;animation:fd .4s 1.9s forwards}
-#intro .grid i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.2);animation:pop .3s forwards;animation-delay:calc(2s + var(--k)*70ms)}
-#intro .last{margin-top:22px;font-size:18px;opacity:0;animation:fd .6s 3s forwards}
-#intro .skip{position:absolute;top:14px;left:14px;border:1px solid #fff6;background:none;color:#fff;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
-@keyframes up{to{opacity:1;transform:none}}
-@keyframes fd{to{opacity:1}}
-@keyframes pop{to{background:#ff7a45;transform:scale(1.1)}}
-@media (prefers-reduced-motion:reduce){#intro{display:none}html{scroll-behavior:auto}}
+/* intro (cinematic) */
+#intro{position:fixed;inset:0;z-index:100;background:#070d24;color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .7s ease,transform .8s cubic-bezier(.7,0,.3,1)}
+#intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#intro .bl{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;will-change:transform}
+#intro .b1{width:60vmax;height:60vmax;background:#2447c7;top:-20vmax;right:-15vmax;animation:drift1 9s ease-in-out infinite alternate}
+#intro .b2{width:50vmax;height:50vmax;background:#7b2ff7;bottom:-22vmax;left:-15vmax;opacity:.55;animation:drift2 11s ease-in-out infinite alternate}
+#intro .b3{width:34vmax;height:34vmax;background:#ff7a45;top:40%;left:45%;opacity:.35;animation:drift3 8s ease-in-out infinite alternate}
+#intro .grain{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.55) 100%)}
+#intro .lt{position:absolute;bottom:-10%;font-size:clamp(28px,6vw,60px);font-weight:800;color:rgba(255,255,255,.08);animation:rise linear infinite}
+#intro .sweep{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 45%,rgba(255,255,255,.12) 50%,transparent 55%);animation:sweep 2.4s .2s ease-out forwards;transform:translateX(-60%)}
+#intro .sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none}
+#intro .sc.on{animation:scin 1.5s ease forwards}
+#intro .sc.gone{animation:scout .5s ease forwards}
+#intro .small{font-size:clamp(15px,3.6vw,20px);color:#c7d4ff;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+#intro .big{font-size:clamp(38px,11vw,78px);font-weight:800;line-height:1.1;background:linear-gradient(90deg,#fff,#ffd3bd,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 3s linear infinite}
+#intro .big.o{background-image:linear-gradient(90deg,#ffb38f,#ff7a45,#ffd3bd)}
+#intro .cnt{display:flex;gap:clamp(10px,4vw,30px);margin-top:10px}
+#intro .cnt div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:12px 18px;min-width:92px;backdrop-filter:blur(6px)}
+#intro .cnt b{display:block;font-size:clamp(34px,9vw,54px);line-height:1;font-weight:800}
+#intro .cnt span{font-size:14px;color:#dbe4ff}
+#intro .ring{width:120px;height:120px;margin:6px auto 14px;position:relative}
+#intro .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#intro .ring circle{fill:none;stroke-width:8}
+#intro .ring .bg{stroke:rgba(255,255,255,.15)}
+#intro .ring .fg{stroke:#ff7a45;stroke-linecap:round;stroke-dasharray:339;stroke-dashoffset:339}
+#intro .sc.on .ring .fg{animation:ringf 1.3s .2s ease-out forwards}
+#intro .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px}
+#intro .go{margin-top:20px;border:0;background:#fff;color:#1d3a8a;font-weight:800;font-size:19px;border-radius:999px;padding:12px 30px;min-height:50px;cursor:pointer;box-shadow:0 10px 30px rgba(255,122,69,.45);pointer-events:auto}
+#intro .skip{position:absolute;top:14px;left:14px;z-index:3;border:1px solid #fff6;background:rgba(0,0,0,.2);color:#fff;border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer}
+#intro .pbar{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(255,255,255,.12);z-index:3}
+#intro .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a45,#ffd3bd);animation:pb var(--dur,7s) linear forwards}
+@keyframes drift1{to{transform:translate(-12vmax,10vmax) scale(1.1)}}
+@keyframes drift2{to{transform:translate(14vmax,-8vmax) scale(1.15)}}
+@keyframes drift3{to{transform:translate(-20vmax,-14vmax) scale(.9)}}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-130vh)}}
+@keyframes sweep{to{transform:translateX(60%)}}
+@keyframes scin{0%{opacity:0;transform:translateY(24px) scale(.96);filter:blur(6px)}25%{opacity:1;transform:none;filter:none}100%{opacity:1;transform:none}}
+@keyframes scout{to{opacity:0;transform:translateY(-20px) scale(1.03);filter:blur(4px)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes ringf{to{stroke-dashoffset:0}}
+@keyframes pb{to{width:100%}}
+/* inside backgrounds */
+body{background:radial-gradient(1200px 600px at 100% -10%,light-dark(#e8eeff,#16204a) 0%,transparent 60%),radial-gradient(900px 500px at -10% 30%,light-dark(#fff1ea,#2a1a2e) 0%,transparent 60%),var(--bg);background-attachment:fixed}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#1a2f78 0%,#1d3a8a 40%,#3a2b94 100%)}
+header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 0%,transparent 95%)}
+header::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,69,.45),transparent 65%);top:-160px;left:-120px;animation:hglow 10s ease-in-out infinite alternate;pointer-events:none}
+header .w{position:relative;z-index:1}
+@keyframes hglow{to{transform:translate(120px,60px) scale(1.2)}}
+.fig{backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14)}
+nav{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+.card,.tile,.note,.xq{box-shadow:0 1px 2px rgba(16,24,64,.06),0 6px 20px rgba(16,24,64,.06)}
+.tile{background:linear-gradient(160deg,var(--card),light-dark(#fff,#121a2c))}
+.xtile{background:linear-gradient(135deg,#1d3a8a,#3a2b94)!important;color:#fff!important;border:0!important}
+.xtile small{color:#dbe4ff!important}
+#replay{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;font-size:13px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){#intro{display:none}html{scroll-behavior:auto}header::after{animation:none}}
 @media (max-width:520px){.figs .fig b{font-size:25px}.brow{grid-template-columns:6.5em minmax(0,1fr) 2.4em}}
 .xbar{position:sticky;top:65px;z-index:4;display:flex;align-items:center;gap:10px;background:var(--hero);color:#fff;border-radius:12px;padding:8px 12px;margin:10px 0}
 .xbar .tm{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
@@ -154,17 +192,31 @@ footer{color:var(--mute);font-size:14px;padding:10px 16px 50px;border-top:1px so
 .xw .ok{color:var(--ok);font-weight:700}
 .xw .bad{color:#e5484d;font-weight:700}
 .xtile{border-color:var(--hero2)!important;border-width:2px!important}
+.tipsbox{background:linear-gradient(135deg,light-dark(#fff7f2,#2a1a16),light-dark(#eef3ff,#141d3a));border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0}
+.tipsbox summary{cursor:pointer;font-weight:800;font-size:17px;color:var(--hero2);list-style:none;display:flex;align-items:center;gap:8px;min-height:40px}
+.tipsbox summary::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.tipsbox .ti{margin:10px 0 0;padding:10px 12px;background:var(--bg);border-radius:12px;border-inline-start:4px solid var(--acc)}
+.tipsbox .ti b{display:block;margin-bottom:2px}
+.tipsbox .ti.m{border-inline-start-color:var(--hero2)}
+#toast{position:fixed;z-index:60;left:12px;right:12px;bottom:14px;max-width:520px;margin:0 auto;background:linear-gradient(135deg,#1d3a8a,#3a2b94);color:#fff;border-radius:16px;padding:12px 14px 12px 44px;box-shadow:0 12px 34px rgba(10,20,60,.35);transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#toast.on{transform:none;opacity:1}
+#toast b{display:block;color:#ffd3bd;font-size:13px;margin-bottom:2px}
+#toast .t1{font-weight:800}
+#toast .t2{font-size:14.5px;color:#e6ecff;line-height:1.55}
+#toast button{position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
 <div id="intro" role="presentation">
+  <div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
+  <div id="iletters"></div><div class="sweep"></div><div class="grain"></div>
   <button type="button" class="skip" id="iskip">تخطَّ</button>
-  <div class="kk">دبلوم التعليم العام · الصف الثاني عشر</div>
-  <div class="ln">نفس الأفكار</div>
-  <div class="ln ln2">ترجع كل سنة</div>
-  <div class="nums"><div><b id="ine">٨</b><span>اختبارات</span></div><div><b id="inq">٢٧٠</b><span>سؤال</span></div><div><b id="inid">٥٣</b><span>فكرة</span></div></div>
-  <div class="grid" id="igrid"></div>
-  <div class="last">اختر القسم، وبعدها الفكرة</div>
+  <div class="sc" id="s1"><div class="small">دبلوم التعليم العام · الصف الثاني عشر</div><div class="big">اختبار العربي ١</div><div class="small" style="margin-top:12px">بكرة، الساعة ٨ الصبح</div></div>
+  <div class="sc" id="s2"><div class="small">جمعنا لك</div><div class="cnt"><div><b data-to="8">٠</b><span>اختبارات</span></div><div><b data-to="270">٠</b><span>سؤال</span></div><div><b id="inid" data-to="48">٠</b><span>فكرة</span></div></div></div>
+  <div class="sc" id="s3"><div class="big">نفس الأفكار</div><div class="big o">ترجع كل سنة</div></div>
+  <div class="sc" id="s4"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54"/></svg><b>✓</b></div><div class="big">أنت قدّها</div><div class="small" style="margin-top:8px">راجع الأكثر تكرارًا أول، وجرّب اختبار كامل</div><button type="button" class="go" id="igo">يلّا نبدأ</button></div>
+  <div class="pbar"><i></i></div>
 </div>
 
 <header>
@@ -178,6 +230,7 @@ footer{color:var(--mute);font-size:14px;padding:10px 16px 50px;border-top:1px so
       <div class="fig"><b id="f3"></b><span>فكرة جت في ٦ اختبارات أو أكثر</span></div>
     </div>
     <div class="verdict" id="verdict"></div>
+    <button type="button" id="replay">▶ شغّل المقدمة</button>
   </div>
 </header>
 <nav><div class="chips" id="chips"></div></nav>
@@ -186,6 +239,7 @@ footer{color:var(--mute);font-size:14px;padding:10px 16px 50px;border-top:1px so
   <p>المصدر: اختبارات الدبلوم في اللغة العربية (١)، الدور الأول من الفصل الدراسي الأول، للأعوام ٢٠١٤/٢٠١٥ إلى ٢٠٢٢/٢٠٢٣ (ما عدا ٢٠٢٠/٢٠٢١)، ومعها نماذج الإجابة الرسمية المرفقة بها. صور الأسئلة مقصوصة من الملفات كما هي. ما دخلت اختبارات الدور الثاني، ولا اختبارا ٢٠٢٠/٢٠٢١ لأنه ما مكتوب عليهما الفصل الدراسي.</p>
   <p>تقسيم الأسئلة على الأفكار اجتهاد للمراجعة، والسؤال اللي فيه أكثر من فرع يوضع تحت فكرته الرئيسية. «طريقة الإجابة» تلميح، والمرجع هو نموذج الإجابة الرسمي.</p>
 </footer>
+<div id="toast" role="status" aria-live="polite"><button type="button" aria-label="إغلاق">×</button><b>نصيحة</b><div class="t1"></div><div class="t2"></div></div>
 <button type="button" id="totop" aria-label="ارجع للأعلى">↑</button>
 <div id="mod" role="dialog" aria-modal="true" aria-label="عرض">
   <div class="bar2"><b id="mt"></b><button type="button" class="zm" id="zin" aria-label="تكبير">+</button><button type="button" class="zm" id="zout" aria-label="تصغير">−</button><button type="button" class="x" id="mx">إغلاق</button></div>
@@ -206,19 +260,19 @@ const main=document.getElementById('main');
 
 // header numbers
 const hot=D.ideas.filter(i=>i.ne>=6);const OF=' من '+AR(NE);
-document.getElementById('f1').textContent=AR(NE);document.getElementById('f2').textContent=AR(D.q.length);document.getElementById('ine').textContent=AR(NE);document.getElementById('inq').textContent=AR(D.q.length);
+document.getElementById('f1').textContent=AR(NE);document.getElementById('f2').textContent=AR(D.q.length);
 document.getElementById('f3').textContent=AR(hot.length);
-document.getElementById('inid').textContent=AR(D.ideas.length);
+document.getElementById('inid').dataset.to=D.ideas.length;
 document.getElementById('verdict').innerHTML='<strong>الأكثر تكرارًا:</strong> '+hot.slice().sort((a,b)=>b.ne-a.ne||b.nq-a.nq).slice(0,5).map(i=>esc(i.t.split(':')[0])+' ('+AR(i.ne)+OF+')').join('، ')+'.';
 
 // chips
 const chips=document.getElementById('chips');
-function drawChips(cur){chips.innerHTML='<button type="button" data-s="" aria-pressed="'+(!cur)+'">الرئيسية</button>'+D.sec.map(s=>'<button type="button" data-s="'+s.k+'" aria-pressed="'+(cur===s.k)+'">'+esc(s.t)+'</button>').join('')+'<button type="button" data-s="O" aria-pressed="'+(cur==='O')+'">النص الخارجي</button><button type="button" data-s="X" aria-pressed="'+(cur==='X')+'">الاختبارات</button>';}
+function drawChips(cur){chips.innerHTML='<button type="button" data-s="" aria-pressed="'+(!cur)+'">الرئيسية</button>'+'<button type="button" data-s="L" aria-pressed="'+(cur==='L')+'">العلاقات بين الجمل</button>'+D.sec.map(s=>'<button type="button" data-s="'+s.k+'" aria-pressed="'+(cur===s.k)+'">'+esc(s.t)+'</button>').join('')+'<button type="button" data-s="O" aria-pressed="'+(cur==='O')+'">النص الخارجي</button><button type="button" data-s="X" aria-pressed="'+(cur==='X')+'">الاختبارات</button>';}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.s?{s:b.dataset.s}:{})});
 
 function secStats(k){const ids=D.ideas.filter(i=>i.s===k);const nq=D.q.filter(q=>q.i[0]===k).length;return{ids,nq}}
 function home(){
-  let h='<button type="button" class="tile xtile" data-go="X" style="width:100%;margin-top:18px"><b>جرّب اختبار كامل</b><small>٨ اختبارات زي الورقة بالضبط، بعداد ٣ ساعات. في الآخر يصحح لك ويعطيك درجتك من ٧٠ ووين أغلاطك.</small></button><button type="button" class="tile" data-go="O" style="width:100%;margin-top:10px"><b>ملخص أسئلة النص الخارجي</b><small>كيف يسأل عن النص اللي من برا الكتاب، وكم مرة جا كل نوع، وإيش لازم تعرف عشان تحله.</small></button><h2>اختر القسم</h2><p class="sub">كل قسم يطابق سؤال من أسئلة الاختبار. داخل القسم، الأفكار مرتبة من الأكثر تكرارًا.</p><div class="tiles">';
+  let h='<button type="button" class="tile" data-go="L" style="width:100%;margin-top:18px;border:2px solid var(--acc)"><b>١. أنواع العلاقات بين الكلمات والجمل</b><small>التعليل، السبب والنتيجة، التوضيح، التفصيل بعد الإجمال، والإجمال بعد التفصيل. شرح وأمثلة وأسئلتها من الاختبارات.</small></button><button type="button" class="tile xtile" data-go="X" style="width:100%;margin-top:10px"><b>جرّب اختبار كامل</b><small>٨ اختبارات زي الورقة بالضبط، بعداد ٣ ساعات. في الآخر يصحح لك ويعطيك درجتك من ٧٠ ووين أغلاطك.</small></button><button type="button" class="tile" data-go="O" style="width:100%;margin-top:10px"><b>ملخص أسئلة النص الخارجي</b><small>كيف يسأل عن النص اللي من برا الكتاب، وكم مرة جا كل نوع، وإيش لازم تعرف عشان تحله.</small></button><h2>اختر القسم</h2><p class="sub">كل قسم يطابق سؤال من أسئلة الاختبار. داخل القسم، الأفكار مرتبة من الأكثر تكرارًا.</p><div class="tiles">';
   for(const s of D.sec){const st=secStats(s.k);const top=st.ids[0];const rv=st.ids.filter(i=>rev[i.id]).length;
     h+='<button type="button" class="tile" data-go="'+s.k+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+'</small><div class="meta"><span class="pill">'+AR(st.nq)+' سؤال</span><span class="pill">'+AR(st.ids.length)+' فكرة</span>'+(rv?'<span class="pill hot">راجعت '+AR(rv)+'</span>':'')+'</div><small>الأكثر: '+esc(top.t.split(':')[0])+' ('+AR(top.ne)+OF+')</small></button>';}
   h+='</div>';
@@ -236,6 +290,7 @@ function home(){
   h+='<div class="note"><h3>توزيع الأسئلة على الأقسام</h3><div class="bars">';const mx=Math.max(...D.sec.map(s=>secStats(s.k).nq));
   for(const s of D.sec){const n=secStats(s.k).nq;h+='<div class="brow"><span>'+esc(s.t)+'</span><div class="bar"><span style="width:'+(n/mx*100)+'%"></span></div><b>'+AR(n)+'</b></div>'}
   h+='</div></div>';
+  h+=tipsBox(GEN,'نصايح ليلة الاختبار ويومه',true);
   h+='<div class="note"><h3>كيف تستخدم الموقع</h3><ul><li>ابدأ بالأفكار اللي جت في ٦ اختبارات أو أكثر من الثمانية، لأنها تتكرر كل سنة تقريبًا.</li><li>كل فكرة تحتها كل أسئلتها من الاختبارات. اضغط الصورة تكبر.</li><li>«اعرض النص» يفتح القصيدة أو النص اللي السؤال مبني عليه.</li><li>«نموذج الإجابة» يفتح نموذج الإجابة الرسمي لنفس الاختبار، ودوّر فيه على رقم السؤال.</li><li>علّم «راجعت هذي الفكرة» عشان تعرف وين وصلت.</li></ul></div>';
   main.innerHTML=h;
 }
@@ -256,12 +311,46 @@ function card(i,rank){
 function section(k){
   const s=SEC[k];const ids=D.ideas.filter(i=>i.s===k);const rv=ids.filter(i=>rev[i.id]).length;
   let h='<div class="crumb"><button type="button" data-go="">الرئيسية</button><span>›</span><span>'+esc(s.t)+'</span></div><h2>'+esc(s.t)+'</h2><p class="sub">'+esc(s.d)+' · '+AR(ids.length)+' فكرة · راجعت '+AR(rv)+' من '+AR(ids.length)+'</p>';
+  if(TIPS[k])h+=tipsBox(TIPS[k],'نصايح وروابط تساعدك تحفظ هالقسم',false);
   if(k==='C'){let r=0;for(const sub of ['مشترك','المذاهب','المناهج']){const g=ids.filter(i=>i.sub===sub);if(!g.length)continue;h+='<h3 class="subh">'+(sub==='مشترك'?'أسئلة تجمع الاثنين':sub==='المذاهب'?'المذاهب الأدبية':'المناهج النقدية')+'</h3>';for(const i of g)h+=card(i,++r)}}
   else ids.forEach((i,ix)=>h+=card(i,ix+1));
   const nx=D.sec[(D.sec.findIndex(x=>x.k===k)+1)%D.sec.length];
   h+='<div class="acts" style="margin-top:20px"><button type="button" data-go="'+nx.k+'">القسم التالي: '+esc(nx.t)+' ←</button></div>';
   main.innerHTML=h;
 }
+// ===== study tips per section =====
+const TIPS={
+N:[
+['m','اربط كل نص بصاحبه وجوّه','حسّان: شاعر الرسول، فخر بالإسلام (خيل، جبريل، الأنصار). النابغة: يعتذر للنعمان (خوف ورجاء، وشاة، حلف). كعب بن زهير: «بانت سعاد» (خوف من الوعيد ورجاء العفو). الصافات: إبراهيم وحواره مع أبيه وقومه وقصة الذبح. البروج: أصحاب الأخدود وتثبيت المؤمنين. لو عرفت جو النص، نص الأسئلة تنحل لحالها.'],
+['m','الماضي «خلاص صار»، والمضارع «قاعد يصير»','الماضي يدل على التحقق والثبوت، والمضارع على التجدد والاستمرار والحيوية. ضمير (نا) معناه «إحنا»، يعني فخر واعتزاز بالجماعة.'],
+['m','المكنية «مكنونة»','في الاستعارة المكنية المشبّه به مخفي (مكنون) وباقي شيء من لوازمه. التصريحية «صرّح» بالمشبّه به. وابدأ الشرح دايمًا بـ«شبّه … بـ…».'],
+['','جرّب تشرح النص لأحد','اشرح النص لأخوك أو لصاحبك في دقيقتين بصوت عالي. إذا قدرت تشرحه بكلامك، تقدر تجاوب «وضّح» و«علّل» في الاختبار.'],
+],
+H:[
+['m','احفظ أوائل الأبيات كسلسلة','«عفت ذات الأصابع»: عدمنا، يبارين، تظل، فإما، وإلا، وجبريل. «أتاني أبيت اللعن»: فبتّ، حلفت، لئن كنت، ولكنني، ملوك. «أرقت لمكفهر»: فإن أخطأت، وإن أظلم، وإن أهلك، فهل لك، وإني قد وكلت. ردّد السلسلة لين تطلع بدون تفكير، وبعدها كل كلمة تجيب بيتها.'],
+['m','الصافات: قصة قصيرة بترتيبها','من «وإن من شيعته لإبراهيم»: جاء ربه بقلب سليم، قال لأبيه وقومه، أئفكًا، فما ظنكم، فنظر نظرة، فقال إني سقيم. تخيلها مشهد: جا، سأل، أنكر عليهم، نظر للنجوم، قال سقيم.'],
+['','اكتب من ذاكرتك، وصحّح بالأحمر','اكتب الأبيات على ورقة بدون ما تشوف، وقارنها بالكتاب، وعيد بس اللي غلطت فيه. غلطتين في البيت تسقط درجته، فانتبه للكلمة زي ما هي.'],
+['','احفظ قبل النوم، وراجع الصبح','النوم يثبّت الحفظ. اقرأ الأبيات مرتين قبل ما تنام، وأول ما تصحى اكتبها مرة وحدة.'],
+],
+A:[
+['m','صدر الإسلام = «صراع»','الصراع بين الإسلام وخصومه خلّى الشعر مقطوعات قصيرة وموجزة، لأنه يعبّر عن لحظة أو موقف سريع. وأغراضه: النقائض، الفتوحات، المدح، الرثاء، الفخر.'],
+['m','فصاحة الرسول ﷺ: «قريش، سعد، نسب، قرآن»','البيئة القرشية، استرضاعه في بني سعد، اتصاله بالقبائل بالنسب والمصاهرة، واختيار الله له للنبوة ونزول القرآن عليه. أربع كلمات، وأغلب الأسئلة تطلب اثنين.'],
+['m','آثار القرآن على اللغة: «جمع، دين، هذّب»','جمع العرب على لهجة قريش، وحوّل العربية إلى لغة دين سماوي بألفاظ ومعانٍ جديدة، وهذّبها من الحوشي والغريب.'],
+['m','الاعتذار = النابغة يعتذر للنعمان','نشأ في ظلال المدح، وزعيمه النابغة الذبياني، وعاطفته خوف مع رجاء وشكر، ومعانيه وصوره من الطبيعة.'],
+],
+R:[
+['','اقرأ الأسئلة قبل النص','لما تعرف وش مطلوب، تقرأ النص وأنت تدوّر، وتعلّم على الجواب أول ما تشوفه.'],
+['','رقّم الفقرات ولخّص كل وحدة بكلمة','أسئلة «في الفقرة الثانية» و«أي فقرة» تصير سهلة لو كاتب جنب كل فقرة رقمها وكلمة عن فكرتها.'],
+['m','العلاقات بين الجمل: اسأل «ليش؟» و«وبعدين؟»','لو الجملة الثانية تجاوب «ليش؟» فهي تعليل. لو تجاوب «وش صار بعدها؟» فهي نتيجة. لو تفصّل اللي قبلها فهي تفصيل بعد إجمال. ولو فيها «لكن» فهي استدراك.'],
+],
+C:[
+['m','المذاهب الأربعة بكلمة وحدة','الكلاسيكي = «قديم وقواعد»: تقليد، وحدة الوزن والقافية، وضوح، أدب تمثيلي (البارودي، شوقي، حافظ، محرم). الرومانسي = «قلب وطبيعة»: عاطفة، نزعة فردية، هروب للطبيعة، تنوع القافية (إيليا أبو ماضي، الشابي، جبران). الواقعي = «حياة الناس»: الواقع بخيره وشره، لغة بسيطة، قصة ومسرحية (نجيب محفوظ). الرمزي = «غموض وحواس»: غموض وإيهام، تراسل الحواس، إيحاء، إيقاع (صلاح عبدالصبور).'],
+['m','المناهج: من وين يدخل الناقد للنص؟','التاريخي: من عصر الأديب وبيئته (أبوه هيبولت تاين، وطبّقه طه حسين في «تجديد ذكرى أبي العلاء»، ومن عيوبه الأحكام الجازمة). النفسي: من نفسية الأديب (من الممهدين له سانت بيف)، ويمر بمرحلتين: دراسة شخصية الأديب ثم تفسير عمله. الاجتماعي: من المجتمع والطبقة. البنيوي: من داخل النص ولغته فقط.'],
+['','ارسمها جدول وعلّقه','ورقة فيها أربعة أعمدة للمذاهب وأربعة للمناهج: الخصائص، الأعلام، كلمة تذكّرك. الأسئلة القصيرة (ظلّل، أكمل، صح وخطأ) تجي في كل اختبار، وهذا الجدول يجاوبها.'],
+],
+};
+const GEN=[['','وزّع وقتك','٣ ساعات على ٧٠ درجة، يعني تقريبًا دقيقتين ونص لكل درجة. سؤال الحفظ خمس درجات، لا تعطيه ربع ساعة.'],['','ابدأ باللي تعرفه','مرّ على الورقة كاملة أول، وجاوب الأسئلة اللي متأكد منها. هذا يهدّيك ويضمن لك الدرجات.'],['','لا تخلي خانة فاضية','الفاضي درجته صفر أكيد، وأي كلمة صحيحة من الكتاب ممكن تجيب لك نص درجة.'],['','نم بدري الليلة','النوم يثبّت اللي راجعته. راجعة خفيفة الصبح أحسن من سهر طول الليل.']];
+function tipsBox(list,title,open){return '<details class="tipsbox"'+(open?' open':'')+'><summary>'+esc(title)+'</summary>'+list.map(([m,t,x])=>'<div class="ti'+(m?' m':'')+'"><b>'+esc(t)+'</b>'+esc(x)+'</div>').join('')+'</details>'}
 // ===== interactive exams =====
 const XK='ar1-ex',XS='ar1-sc',XDUR=3*3600*1000;
 let XST={},XSC={};try{XST=JSON.parse(localStorage.getItem(XK)||'{}')}catch(e){}try{XSC=JSON.parse(localStorage.getItem(XS)||'{}')}catch(e){}
@@ -281,7 +370,7 @@ function xlist(){
     let stat='';if(st&&!st.done){const left=st.start+XDUR-Date.now();stat=left>0?'<span class="pill hot">بديت، باقي '+xfmt(left)+'</span>':'<span class="pill hot">خلص الوقت</span>'}
     if(hs.length)stat+='<span class="pill">آخر درجة: '+fm(hs[hs.length-1].s)+' من ٧٠</span>';
     h+='<button type="button" class="tile" data-exam="'+e.c+'"><b>'+e.y+'</b><small>'+esc(e.r)+' · الفصل الدراسي الأول</small><div class="meta"><span class="pill">'+AR(nq)+' سؤال</span><span class="pill">٧٠ درجة</span><span class="pill">٣ ساعات</span>'+stat+'</div></button>';}
-  h+='</div><div class="note"><h3>كيف يصحح</h3><ul><li>أسئلة الاختيار وصح وخطأ تُصحح بالضبط من نموذج الإجابة الرسمي.</li><li>الأسئلة المكتوبة يقارن جوابك بالنقاط الأساسية في النموذج. التصحيح هنا تقريبي، فاكتب الكلمات المهمة زي ما في الكتاب.</li><li>جوابك ينحفظ في جهازك أول بأول، فلو طلعت وترجع تكمّل من وين وقفت.</li><li>درجاتك كلها تنحفظ تحت كل اختبار.</li></ul></div>';
+  h+='</div>'+tipsBox(GEN,'نصايح قبل ما تبدأ',false)+'<div class="note"><h3>كيف يصحح</h3><ul><li>أسئلة الاختيار وصح وخطأ تُصحح بالضبط من نموذج الإجابة الرسمي.</li><li>الأسئلة المكتوبة يقارن جوابك بالنقاط الأساسية في النموذج. التصحيح هنا تقريبي، فاكتب الكلمات المهمة زي ما في الكتاب.</li><li>جوابك ينحفظ في جهازك أول بأول، فلو طلعت وترجع تكمّل من وين وقفت.</li><li>درجاتك كلها تنحفظ تحت كل اختبار.</li></ul></div>';
   main.innerHTML=h;
 }
 function xfmt(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000),hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return AR(hh+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'))}
@@ -363,6 +452,30 @@ main.addEventListener('click',e=>{
 });
 const xin=e=>{const el=e.target.closest('[data-xi]');if(!el||state.s!=='X'||!state.e)return;const c=state.e;const st=XST[c];if(!st||st.done)return;st.a[el.dataset.xi]=el.value;xsave();xprog(c)};
 main.addEventListener('input',xin);main.addEventListener('change',xin);
+// ===== relations page =====
+const REL=[
+['التعليل','الجملة الثانية تبيّن سبب حدوث الجملة اللي قبلها، وتجاوب على سؤال «ليش؟».','لأنّ، كي، حتى، نظرًا لأنّ، كذا، لكيلا، حيث أنّ، إذ أنّ، بما أنّ، لِـ (لام التعليل)، خوفًا من، خشيةَ أن، من أجل، لئلا',['الزم الصدق؛ لكي يحبك الناس.','يطيع الابن والديه؛ لينال مرضاة الله.'],'بعد الجملة الأولى اسأل «ليش؟». لو الجملة الثانية هي الجواب فالعلاقة تعليل.'],
+['السبب والنتيجة','علاقة سببية، الجملة الثانية نتيجة لما قبلها، وتجاوب على «وش صار بعدها؟».','على هذا، ذلك، نتيجةً لذلك، من ثَمّ، لذلك، من هنا، فـ. وغالبًا تجي في الجمل الشرطية',['من يذاكر / ينجح.','احرصوا على العلم والأخلاق / تنالوا طريق التقدّم.'],'التعليل يبدأ بالنتيجة ثم يذكر السبب، والسبب والنتيجة يبدأ بالسبب ثم يذكر النتيجة. انتبه للترتيب.'],
+['التوضيح والتفسير','جملة تفسّر لفظة أو جملة قبلها فيها غموض أو عدم وضوح.','أي، والمراد، يعني، تُغني، يُعبّر آخر، تحديدًا، بعبارة، تعريف',['الصوم: الامتناع عن المفطرات من طلوع الفجر إلى غروب الشمس.','النجاح يبدأ من الداخل؛ أي أنّ الإيمان بالنفس هو الخطوة الأولى نحو كل إنجاز.'],'لو تقدر تحط كلمة «يعني» بين الجملتين والمعنى يبقى صحيح، فالعلاقة توضيح وتفسير.'],
+['التفصيل بعد الإجمال','يذكر الشيء مجملًا بشكل عام، وبعدها يفصّله.','إمّا، أمّا، التعداد، حيث',['المرء بأصغريه: قلبه ولسانه.','الكلمة ثلاثة أنواع: اسم، وفعل، وحرف.'],'أول جملة فيها رقم أو كلمة عامة (ثلاثة، نوعان، أشياء)، والبعدها تعددهم. مثل حديث «الخيل لثلاثة» ثم ذكر الثلاثة.'],
+['الإجمال بعد التفصيل','يذكر الشيء مفصّلًا، وبعدها يجمعه في جملة عامة.','يُلمح من التركيب، وغالبًا تجي كلمة تجمع مثل: تلك، هذه، هؤلاء، كلها',['الصادق والكاذب؛ صنفان من الناس لا ثالث لهما.','يعتمد الطالب المجدّ على الفهم والمذاكرة والالتزام؛ وتلك أسباب النجاح.'],'عكس اللي قبله: التفاصيل أول، والجملة العامة آخر.'],
+];
+const RELX=[['الاستدراك','الجملة الثانية تصحّح أو تستدرك على الأولى، وأداتها «لكنّ» أو «لكن».','«ولا يكفي الأمل والطموح … ولكن عليه أن يتحمل الألم» (٢٠٢٢/٢٠٢٣)'],['جواب القسم','الجملة جواب لقسم جاء قبلها.','«لمبلغك الواشي أغشّ وأكذب» جواب للقسم قبله (٢٠١٩/٢٠٢٠)'],['المشابهة','الطرفين بينهم تشابه في المعنى أو الحكم.','الإيمان والوضوء بينهما علاقة مشابهة (٢٠١٦/٢٠١٧)']];
+const RELQ=[['التعليل',[['e01',12]]],['السبب والنتيجة',[['e04',9],['e05',8],['e06',14],['e07',21]]],['التفصيل بعد الإجمال أو التوضيح',[['e11',11],['e07',22],['e04',27],['e05',26]]],['علاقات ثانية: استدراك، جواب قسم، مشابهة',[['e11',21],['e07',5],['e04',21]]]];
+function lview(){
+  xstop();
+  let h='<div class="crumb"><button type="button" data-go="">الرئيسية</button><span>›</span><span>العلاقات بين الجمل</span></div><h2>أنواع العلاقات بين الكلمات والجمل</h2>';
+  h+='<p class="sub">سؤال «ما علاقة البيت … بالبيت …» أو «ما علاقة الجملة بما قبلها» جا في أغلب الاختبارات، في النص الداخلي والخارجي والقراءة. تعرّف على خمس علاقات، وبتحل أغلبها.</p>';
+  h+='<div class="note"><h3>طريقة سريعة تعرف فيها العلاقة</h3><ol><li>اقرأ الجملتين، واسأل بعد الأولى: <b>ليش؟</b> لو الثانية هي الجواب ← <b>تعليل</b>.</li><li>اسأل: <b>وش صار بعدها؟</b> لو الثانية هي اللي صار ← <b>سبب ونتيجة</b>.</li><li>حط <b>«يعني»</b> بينهم. لو المعنى صح ← <b>توضيح وتفسير</b>.</li><li>الأولى عامة أو فيها عدد، والثانية تعدد ← <b>تفصيل بعد إجمال</b>. والعكس ← <b>إجمال بعد تفصيل</b>.</li><li>في الاختبار اكتب اسم العلاقة، وبعدها جملة قصيرة توضح ليش.</li></ol></div>';
+  REL.forEach(([n,d,w,ex,tip],ix)=>{h+='<article class="card"><div class="top"><span class="rk">'+AR(ix+1)+'</span><h3>'+esc(n)+'</h3></div><p style="margin:8px 0">'+esc(d)+'</p><div class="tip"><b>كلمات تدل عليها:</b> '+esc(w)+'</div><div class="tip" style="border-inline-start-color:var(--hero2)"><b>أمثلة:</b><br>'+ex.map(esc).join('<br>')+'</div><div class="tip" style="border-inline-start-color:var(--ok)"><b>كيف تفرّقها:</b> '+esc(tip)+'</div></article>'});
+  h+='<div class="note"><h3>علاقات ثانية جت في الاختبارات</h3><ul>'+RELX.map(([n,d,e])=>'<li><b>'+esc(n)+':</b> '+esc(d)+' مثال: '+esc(e)+'</li>').join('')+'</ul></div>';
+  h+='<h3 class="subh">أسئلة العلاقات من الاختبارات</h3>';
+  for(const [g,L] of RELQ){let li='';
+    for(const [c,n] of L){const q=D.q.find(x=>x.e===c&&x.n===n);if(!q)continue;const e=EX[c];const nn=String(n).padStart(2,'0');
+      li+='<li><div class="qh"><b>'+e.y+'</b><span>سؤال '+AR(n)+'</span>'+(q.t?'<span class="tg">'+esc(q.t)+'</span>':'')+'</div><button type="button" class="qi" data-img="q/'+c+'-'+nn+'.jpg" data-cap="'+e.y+' · سؤال '+AR(n)+'"><img loading="lazy" decoding="async" alt="سؤال '+AR(n)+' من اختبار '+e.y+'" src="q/'+c+'-'+nn+'.jpg"></button><div class="acts">'+(q.p?'<button type="button" data-psg="t/'+q.p+'" data-cap="النص · '+e.y+'">اعرض النص</button>':'')+'<button type="button" class="ans" data-a="'+c+'-'+nn+'" aria-expanded="false">اكشف الإجابة</button></div><div class="aw" hidden></div></li>';}
+    h+='<article class="card"><div class="top"><h3>'+esc(g)+'</h3></div><div class="freq"><span class="pill">'+AR(L.length)+' سؤال</span></div><details class="ql" open><summary>الأسئلة</summary><ul class="qs">'+li+'</ul></details></article>';}
+  main.innerHTML=h;
+}
 // ===== external text summary =====
 const OX=[
 ['N01','يطلب معنى كلمة: «الكلمة التي جاءت بمعنى…»، «مضاد كلمة…»، «كلمة… في سياقها تعني».','اقرأ البيت أو الآية اللي فيها الكلمة وجرّب تحط البديل مكانها. المضاد يكون عكس المعنى في نفس السياق. لما يقول «الكلمة التي وردت في الأبيات (٤-٧)» دوّر في هالأبيات بس، وانقل الكلمة زي ما هي في النص.'],
@@ -398,10 +511,10 @@ function oview(){
   main.innerHTML=h;
 }
 let state={};
-function render(st){state=st;drawChips(st.s||'');if(st.s==='O'){oview()}else if(st.s==='X'){if(st.e&&QZ[st.e])xexam(st.e);else xlist()}else{xstop();if(st.s&&SEC[st.s])section(st.s);else home();}}
+function render(st){state=st;drawChips(st.s||'');if(st.s==='L'){lview()}else if(st.s==='O'){oview()}else if(st.s==='X'){if(st.e&&QZ[st.e])xexam(st.e);else xlist()}else{xstop();if(st.s&&SEC[st.s])section(st.s);else home();}}
 function go(st){history.pushState(st,'',st.s?'#'+st.s+(st.e?'-'+st.e:''):'#');render(st);window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'auto'})}
 window.addEventListener('popstate',e=>{if(mod.classList.contains('on')&&modOpen){closeMod(true);return}render(e.state||fromHash())});
-function fromHash(){const h=location.hash.slice(1);if(h==='X')return{s:'X'};if(h==='O')return{s:'O'};const m=h.match(/^X-(e\d\d)$/);if(m)return{s:'X',e:m[1]};return SEC[h]?{s:h}:{}}
+function fromHash(){const h=location.hash.slice(1);if(h==='X')return{s:'X'};if(h==='O')return{s:'O'};if(h==='L')return{s:'L'};const m=h.match(/^X-(e\d\d)$/);if(m)return{s:'X',e:m[1]};return SEC[h]?{s:h}:{}}
 
 main.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go?{s:g.dataset.go}:{});return}
@@ -430,13 +543,35 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modOpen)closeMod(fa
 const tt=document.getElementById('totop');addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>900),{passive:true});tt.onclick=()=>scrollTo({top:0});
 
 // intro
-(function(){const it=document.getElementById('intro');const g=document.getElementById('igrid');g.innerHTML=Array.from({length:NE},(_,k)=>'<i style="--k:'+k+'"></i>').join('');
- let done=false;const end=()=>{if(done)return;done=true;it.classList.add('out');setTimeout(()=>it.remove(),900)};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ar1-intro')||location.hash.startsWith('#X-')){it.remove();return}
+function playIntro(force){const it=document.getElementById('intro');if(!it)return;
+ if(!force&&(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ar1-intro')||location.hash.startsWith('#X-'))){it.remove();return}
  try{sessionStorage.setItem('ar1-intro','1')}catch(e){}
- setTimeout(end,4300);it.addEventListener('click',end);addEventListener('keydown',end,{once:true});})();
+ const L=document.getElementById('iletters');const ch='عربيضادقلمنصأدب';let lh='';for(let k=0;k<12;k++)lh+='<span class="lt" style="left:'+(k*8+Math.random()*5)+'%;animation-duration:'+(7+Math.random()*6)+'s;animation-delay:-'+(Math.random()*6)+'s">'+ch[k%ch.length]+'</span>';L.innerHTML=lh;
+ const sc=['s1','s2','s3','s4'].map(id=>document.getElementById(id));const T=[0,1700,3500,5300],DUR=7800;it.style.setProperty('--dur',DUR+'ms');
+ const tm=[];let done=false;
+ const show=k=>{sc.forEach((e,j)=>{if(j<k&&e.classList.contains('on')){e.classList.remove('on');e.classList.add('gone')}});sc[k].classList.remove('gone');sc[k].classList.add('on');
+   if(k===1)sc[1].querySelectorAll('[data-to]').forEach(b=>{const to=+b.dataset.to;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);b.textContent=AR(Math.round(to*(1-Math.pow(1-p,3))));if(p<1&&!done)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+ T.forEach((t,k)=>tm.push(setTimeout(()=>show(k),t)));
+ const end=()=>{if(done)return;done=true;tm.forEach(clearTimeout);it.classList.add('out');setTimeout(()=>it.remove(),800)};
+ tm.push(setTimeout(end,DUR));document.getElementById('iskip').onclick=end;document.getElementById('igo').onclick=end;addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'){removeEventListener('keydown',k);end()}});
+}
+const INTRO_HTML=document.getElementById('intro').outerHTML;
+playIntro(false);
+document.getElementById('replay').addEventListener('click',()=>{if(!document.getElementById('intro'))document.body.insertAdjacentHTML('afterbegin',INTRO_HTML);playIntro(true)});
 
 history.replaceState(fromHash(),'',location.hash||'#');render(fromHash());
+// periodic tips toast: first after ~2.5 min of use, then every ~5 min; never during a timed exam
+const LIFE=[['','استراحة قصيرة تثبّت أكثر','راجع ٢٥ دقيقة وخذ ٥ دقايق راحة. عقلك يرتّب اللي قريته وأنت مرتاح.'],['','اقرأ بصوت','اللي يراجع بصوت عالي يتذكر أكثر من اللي يقرأ بعينه بس.'],['','اشرب ماي','العطش الخفيف يقلل التركيز، خلّ مويتك جنبك.'],['','ركّز على الأكثر تكرارًا','ما تحتاج تحفظ كل شي. الأفكار اللي جت في ٦ اختبارات أو أكثر هي اللي تضمن لك أغلب الدرجات.'],['','الجوال بعيد','حطه بعيد وقت المراجعة، وارجع له في الاستراحة. عشر دقايق تركيز أحسن من ساعة تشتت.'],['','جرّب اختبار كامل','اختبار واحد بالعداد يوريك وين أنت أكثر من ساعة قراءة.']];
+const POOL=[].concat(...Object.values(TIPS),GEN,LIFE);
+let tipSeen=[];try{tipSeen=JSON.parse(localStorage.getItem('ar1-tips')||'[]')}catch(e){}
+let useMs=0,nextAt=150000;const GAP=300000;
+const toast=document.getElementById('toast');let tHide=null;
+function showTip(){let idx=POOL.map((_,i)=>i).filter(i=>!tipSeen.includes(i));if(!idx.length){tipSeen=[];idx=POOL.map((_,i)=>i)}
+ const i=idx[Math.floor(Math.random()*idx.length)];tipSeen.push(i);try{localStorage.setItem('ar1-tips',JSON.stringify(tipSeen))}catch(e){}
+ toast.querySelector('.t1').textContent=POOL[i][1];toast.querySelector('.t2').textContent=POOL[i][2];toast.classList.add('on');clearTimeout(tHide);tHide=setTimeout(()=>toast.classList.remove('on'),14000)}
+toast.querySelector('button').addEventListener('click',()=>{toast.classList.remove('on');clearTimeout(tHide)});
+setInterval(()=>{if(document.hidden||document.getElementById('intro')||document.getElementById('mod').classList.contains('on'))return;if(state.s==='X'&&state.e&&XST[state.e]&&!XST[state.e].done)return;useMs+=5000;if(useMs>=nextAt){nextAt=useMs+GAP;showTip()}},5000);
+
 </script>
 </body>
 </html>
