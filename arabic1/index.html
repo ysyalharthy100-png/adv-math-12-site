@@ -242,6 +242,10 @@ body{background:transparent!important}
 #mutpop .bb span{font-size:14px;color:var(--mute)}
 #mutpop .x{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
 @media (prefers-reduced-motion:reduce){#mutpop{transition:none}}
+.dahh{text-align:center;margin:-4px 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fff3e6,#ffe0cc);border:2px solid #ff9a6a;color:#7a2e12}
+.dahh b{display:block;font-size:22px}
+.dahh span{font-size:15px}
+@media (prefers-color-scheme:dark){.dahh{background:linear-gradient(135deg,#3a2216,#2a1a2e);color:#ffd9c2}}
 </style>
 </head>
 <body>
@@ -452,6 +456,7 @@ function xresult(c){
   xstop();const e=EX[c],st=XST[c],F=QZ[c];const hs=XSC[c]||[];
   let h='<div class="crumb"><button type="button" data-go="X">الاختبارات</button><span>›</span><span>'+e.y+'</span></div><h2>نتيجة اختبار '+e.y+'</h2>';
   h+='<div class="xres"><b>'+fm(st.s)+' <small style="font-size:22px">من ٧٠</small></b><span>'+AR(Math.round(st.s/70*100))+'٪'+(st.auto?' · انتهى الوقت وصحّح تلقائيًا':'')+'</span></div>';
+  if(st.s>=60){const DL=['مستواك مستوى دبلوم، بس لا تغتر وراجع أغلاطك.','كذا الشغل! ولو في أغلاط، صحّحها وخلّها سبعين.','المتنبي نفسه بيحسدك على هالدرجة.','بكرة الاختبار لك بإذن الله.'];h+='<div class="dahh"><b>🏅 لقبك: الدحّاح</b><span>'+DL[Math.floor(Math.random()*DL.length)]+'</span></div>'}
   const lost={};F.forEach((f,i)=>{if(st.g[i]<f.m-1e-9)(lost[f.q]=lost[f.q]||[]).push(i)});
   const ql=Object.keys(lost).map(Number).sort((a,b)=>a-b);
   const nq=new Set(F.map(f=>f.q)).size;
