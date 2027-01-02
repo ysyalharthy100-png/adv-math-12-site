@@ -320,11 +320,12 @@ function xresult(c){
   xstop();const e=EX[c],st=XST[c],F=QZ[c];const hs=XSC[c]||[];
   let h='<div class="crumb"><button type="button" data-go="X">الاختبارات</button><span>›</span><span>'+e.y+'</span></div><h2>نتيجة اختبار '+e.y+'</h2>';
   h+='<div class="xres"><b>'+fm(st.s)+' <small style="font-size:22px">من ٧٠</small></b><span>'+AR(Math.round(st.s/70*100))+'٪'+(st.auto?' · انتهى الوقت وصحّح تلقائيًا':'')+'</span></div>';
-  h+='<p class="sub">الاختيار مصحح بالضبط من النموذج. المكتوب تصحيحه تقريبي بالنقاط الأساسية، فراجع صورة الإجابة تحت كل غلطة.</p>';
-  // mistakes grouped by question
   const lost={};F.forEach((f,i)=>{if(st.g[i]<f.m-1e-9)(lost[f.q]=lost[f.q]||[]).push(i)});
   const ql=Object.keys(lost).map(Number).sort((a,b)=>a-b);
-  h+='<h3 class="subh">وين أغلاطك ('+AR(ql.length)+' سؤال)</h3>';
+  const nq=new Set(F.map(f=>f.q)).size;
+  h+='<p class="sub">'+(ql.length?'غلطت أو نقصت درجات في '+AR(ql.length)+' سؤال من '+AR(nq)+'. تحت كل سؤال منهن جوابك، وصورة الإجابة من نموذج الإجابة الرسمي، وبعدها نصايح على حسب أغلاطك.':'كل الأسئلة صح.')+' الاختيار مصحح بالضبط، والمكتوب تصحيحه تقريبي.</p>';
+  if(ql.length)h+='<div class="acts" style="margin:0 0 6px"><button type="button" class="ans" data-jump="xmist">شوف أغلاطك</button><button type="button" data-jump="xtips">النصايح</button></div>';
+  h+='<h3 class="subh" id="xmist">وين أغلاطك ('+AR(ql.length)+' سؤال)</h3>';
   if(!ql.length)h+='<p>ما في ولا غلطة. ما شاء الله!</p>';
   for(const qn of ql){const idx=lost[qn];const got=idx.reduce((s,i)=>s+st.g[i],0),mx=idx.reduce((s,i)=>s+F[i].m,0);const nn=String(qn).padStart(2,'0');
     h+='<div class="xw'+(got>0?' part':'')+'"><h4><span>سؤال '+AR(qn)+'</span><span>'+fm(got)+' من '+fm(mx)+'</span></h4>';
@@ -332,6 +333,24 @@ function xresult(c){
       if(f.t==='c')h+='<div class="ya">'+lab+'جوابك: <b class="bad">'+(v!==undefined&&v!==''?esc(f.o[+v]):'ما جاوبت')+'</b> · الصح: <b class="ok">'+esc(f.o[f.a])+'</b></div>';
       else h+='<div class="ya">'+lab+'جوابك: <b>'+(v&&String(v).trim()?esc(v):'ما كتبت شي')+'</b> · أخذت '+fm(st.g[i])+' من '+fm(f.m)+'</div>';}
     h+='<button type="button" class="qi" data-img="q/'+c+'-'+nn+'.jpg" data-cap="'+e.y+' · سؤال '+AR(qn)+'"><img loading="lazy" alt="السؤال" src="q/'+c+'-'+nn+'.jpg"></button><div class="fl" style="margin:8px 0 4px;font-weight:700;color:var(--ok)">الإجابة من النموذج الرسمي:</div><button type="button" class="qi" data-img="a/'+c+'-'+nn+'.jpg" data-cap="الإجابة · سؤال '+AR(qn)+'"><img loading="lazy" alt="الإجابة" src="a/'+c+'-'+nn+'.jpg"></button></div>';}
+  // tips by weak ideas
+  {const qi=Object.fromEntries(D.q.filter(q=>q.e===c).map(q=>[q.n,q.i]));const byI={};let lc=0,lt=0;
+   F.forEach((f,i)=>{const d=f.m-st.g[i];if(d<=1e-9)return;if(f.t==='c')lc+=d;else lt+=d;const id=qi[f.q];if(!id)return;(byI[id]=byI[id]||{d:0,q:new Set()}).d+=d;byI[id].q.add(f.q)});
+   const weak=Object.entries(byI).sort((a,b)=>b[1].d-a[1].d).slice(0,6);
+   h+='<h3 class="subh" id="xtips">نصايح لك</h3>';
+   const gen=[];
+   if(st.s>=63)gen.push('مستواك ممتاز. راجع الأغلاط القليلة تحت، وجرّب اختبار ثاني عشان تتأكد.');
+   else if(st.s>=49)gen.push('مستواك زين. أغلب الدرجات اللي راحت في أفكار محددة، راجعها تحت وبتفرق معك.');
+   else gen.push('ابدأ بالأفكار اللي تحت، لأنها اللي راحت فيها أكثر درجاتك، وبعدها عيد الاختبار.');
+   if(lt>lc&&lt>=3)gen.push('أغلب الدرجات راحت في الأسئلة المكتوبة. اكتب الكلمات الأساسية زي ما في الكتاب، وجاوب كل فرع (أ) و(ب) في خانته.');
+   if(lc>=3)gen.push('راحت '+fm(lc)+' درجات في أسئلة الاختيار وصح وخطأ. اقرأ السؤال كامل قبل ما تختار، وانتبه لكلمة «ما عدا».');
+   const emp=F.filter((f,i)=>!(st.a[i]!==undefined&&String(st.a[i]).trim()!=='')).length;
+   if(emp)gen.push('خليت '+AR(emp)+' خانة فاضية. في الاختبار الحقيقي اكتب أي شي تعرفه، لأن الفاضي درجته صفر.');
+   h+='<div class="note"><ul>'+gen.filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';
+   if(weak.length){h+='<p class="sub">أكثر الأفكار اللي راحت فيها درجات:</p>';
+     for(const [id,v] of weak){const i=IDEA[id];if(!i)continue;const sec=SEC[i.s];
+       h+='<div class="card"><div class="top"><h3>'+esc(i.t)+'</h3></div><div class="freq"><span class="big">راحت '+fm(v.d)+' درجة</span><span class="pill">سؤال '+[...v.q].sort((a,b)=>a-b).map(AR).join('، ')+'</span><span class="pill">تجي في '+AR(i.ne)+OF+' اختبارات</span></div><div class="tip"><b>طريقة الإجابة:</b> '+esc(i.tip)+'</div><div class="acts"><button type="button" data-go="'+i.s+'">راجع أسئلتها في قسم '+esc(sec?sec.t:'')+'</button></div></div>';}}
+  }
   h+='<h3 class="subh">سجل درجاتك في هذا الاختبار</h3><ul class="xhist">'+hs.slice().reverse().map(r=>'<li><span>'+new Date(r.d).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'})+'</span><b>'+fm(r.s)+' من ٧٠</b></li>').join('')+'</ul>';
   h+='<div class="acts" style="margin-top:16px"><button type="button" class="ans" data-xredo="'+c+'">أعد الاختبار من جديد</button><button type="button" data-go="X">كل الاختبارات</button></div>';
   main.innerHTML=h;
@@ -339,6 +358,7 @@ function xresult(c){
 main.addEventListener('click',e=>{
   const t=e.target.closest('[data-exam]');if(t){go({s:'X',e:t.dataset.exam});return}
   const x=e.target.closest('[data-xend]');if(x){const c=x.dataset.xend;const left=QZ[c].length-xcount(c);if(!confirm(left?'باقي '+AR(left)+' خانة ما جاوبتها. تبي تصحح الحين؟':'تبي تصحح الاختبار الحين؟'))return;xstop();xfinish(c,false);return}
+  const j=e.target.closest('[data-jump]');if(j){const t=document.getElementById(j.dataset.jump);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});return}
   const r=e.target.closest('[data-xredo]');if(r){const c=r.dataset.xredo;if(!confirm('راح تنمسح إجاباتك ويبدأ العداد من جديد. متأكد؟'))return;XST[c]={start:Date.now(),a:{},done:false};xsave();xexam(c);xtop();return}
 });
 const xin=e=>{const el=e.target.closest('[data-xi]');if(!el||state.s!=='X'||!state.e)return;const c=state.e;const st=XST[c];if(!st||st.done)return;st.a[el.dataset.xi]=el.value;xsave();xprog(c)};
